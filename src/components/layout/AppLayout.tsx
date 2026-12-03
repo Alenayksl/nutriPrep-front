@@ -1,6 +1,21 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { CalendarIcon, CloseIcon, HomeIcon, LogoIcon, MenuIcon, PlusIcon, SearchIcon, UserIcon, UsersIcon } from "../icons";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { CalendarIcon, CloseIcon, HomeIcon, LogOutIcon, LogoIcon, MenuIcon, PlusIcon, SearchIcon, UserIcon, UsersIcon } from "../icons";
+import { PLANNER_ROLES, useAuth } from "../../auth/AuthContext";
+import { useToast } from "../ui/Toast";
+import Avatar from "../ui/Avatar";
+
+/** Signs out, then returns to the home page with a short confirmation. */
+function useSignOut() {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  const notify = useToast();
+  return async () => {
+    await logout();
+    navigate("/");
+    notify("You're signed out.");
+  };
+}
 
 const primaryLinks = [
   { to: "/", label: "Home", end: true },
@@ -57,6 +72,9 @@ function Brand({ compact = false }: { compact?: boolean }) {
 }
 
 function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
+  const { user } = useAuth();
+  const signOut = useSignOut();
+  const canPlan = !!user && PLANNER_ROLES.includes(user.role);
   return (
     <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface/85 backdrop-blur-md">
       {/* Desktop and tablet */}
@@ -78,19 +96,42 @@ function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-gutter-md">
-          <Link
-            to="/recipes/new"
-            className="inline-flex min-h-11 items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface px-gutter-md font-label text-label-lg text-on-surface transition-colors duration-[120ms] hover:bg-surface-container"
-          >
-            <PlusIcon size={16} /> New recipe
-          </Link>
-          <Link
-            to="/login"
-            className="inline-flex min-h-11 items-center rounded-full bg-primary px-gutter-lg font-label text-label-lg text-on-primary transition-colors duration-[120ms] hover:bg-primary-container"
-          >
-            Sign in
-          </Link>
+        <div className="flex items-center gap-gutter-sm lg:gap-gutter-md">
+          {user ? (
+            <>
+              {canPlan && (
+                <Link
+                  to="/recipes/new"
+                  className="inline-flex min-h-11 items-center gap-gutter-xs rounded-full border border-outline-variant bg-surface px-gutter-md font-label text-label-lg text-on-surface transition-colors duration-[120ms] hover:bg-surface-container"
+                >
+                  <PlusIcon size={16} /> New recipe
+                </Link>
+              )}
+              <Link
+                to="/profile"
+                aria-label={`${user.username ?? "Your"} profile`}
+                className="rounded-full transition-transform duration-[120ms] hover:scale-105"
+              >
+                <Avatar name={user.username ?? user.email} />
+              </Link>
+              <button
+                type="button"
+                onClick={signOut}
+                aria-label="Sign out"
+                title="Sign out"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+              >
+                <LogOutIcon />
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/login"
+              className="inline-flex min-h-11 items-center rounded-full bg-primary px-gutter-lg font-label text-label-lg text-on-primary transition-colors duration-[120ms] hover:bg-primary-container"
+            >
+              Sign in
+            </Link>
+          )}
         </div>
       </div>
 
@@ -105,19 +146,29 @@ function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
           <MenuIcon />
         </button>
         <Brand compact />
-        <Link
-          to="/profile"
-          aria-label="Profile"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant text-on-surface"
-        >
-          <UserIcon size={18} />
-        </Link>
+        {user ? (
+          <Link to="/profile" aria-label={`${user.username ?? "Your"} profile`} className="rounded-full">
+            <Avatar name={user.username ?? user.email} size="sm" />
+          </Link>
+        ) : (
+          <Link
+            to="/login"
+            aria-label="Sign in"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant text-on-surface"
+          >
+            <UserIcon size={18} />
+          </Link>
+        )}
       </div>
     </header>
   );
 }
 
 function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { user } = useAuth();
+  const signOut = useSignOut();
+  const canPlan = !!user && PLANNER_ROLES.includes(user.role);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -138,7 +189,7 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
     { to: "/recipes", label: "Recipes" },
     { to: "/planner", label: "Weekly planner" },
     { to: "/community", label: "Community" },
-    { to: "/recipes/new", label: "New recipe" },
+    ...(canPlan ? [{ to: "/recipes/new", label: "New recipe" }] : []),
   ];
 
   return (
@@ -177,13 +228,32 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
               {label}
             </NavLink>
           ))}
-          <NavLink
-            to="/login"
-            className="flex min-h-11 items-center rounded-default px-gutter-sm font-label text-label-lg text-on-surface-variant hover:bg-surface-container"
-          >
-            Sign in
-          </NavLink>
+          {user ? (
+            <button
+              type="button"
+              onClick={signOut}
+              className="flex min-h-11 items-center gap-gutter-sm rounded-default px-gutter-sm text-left font-label text-label-lg text-on-surface-variant hover:bg-surface-container"
+            >
+              <LogOutIcon size={18} /> Sign out
+            </button>
+          ) : (
+            <NavLink
+              to="/login"
+              className="flex min-h-11 items-center rounded-default px-gutter-sm font-label text-label-lg text-on-surface-variant hover:bg-surface-container"
+            >
+              Sign in
+            </NavLink>
+          )}
         </nav>
+        {user && (
+          <div className="mt-auto flex items-center gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+            <Avatar name={user.username ?? user.email} />
+            <div className="min-w-0">
+              <p className="truncate font-title text-title-md">{user.username ?? "NutriPrep member"}</p>
+              <p className="truncate text-body-md text-on-surface-variant">{user.email}</p>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
