@@ -10,7 +10,15 @@ export const recipeHref = (id: number) => `/recipes?recipe=${id}`;
 const secondMacro = (r: Recipe) =>
   (r.carbs ?? 0) >= (r.fat ?? 0) * 2 ? "carbs" : "fat";
 
-export function RecipeCard({ recipe }: { recipe: Recipe }) {
+interface RecipeCardProps {
+  recipe: Recipe;
+  /** Where the card links; defaults to the recipe's detail on the recipes page. */
+  to?: string;
+  state?: unknown;
+  headingLevel?: "h2" | "h3";
+}
+
+export function RecipeCard({ recipe, to, state, headingLevel: Heading = "h3" }: RecipeCardProps) {
   const second = secondMacro(recipe);
   return (
     // Phones: compact row with a small illustration. sm and up: tall card like the design.
@@ -26,15 +34,16 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
               {recipe.category.name}
             </span>
           )}
-          <h3 className="font-title text-title-md text-on-surface">
+          <Heading className="font-title text-title-md text-on-surface">
             {/* The stretched link makes the whole card clickable while keeping one tab stop. */}
             <Link
-              to={recipeHref(recipe.id)}
+              to={to ?? recipeHref(recipe.id)}
+              state={state}
               className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary"
             >
               {recipe.title}
             </Link>
-          </h3>
+          </Heading>
           <p className="text-body-md text-on-surface-variant">
             by {recipe.author?.username ?? "NutriPrep"}
           </p>

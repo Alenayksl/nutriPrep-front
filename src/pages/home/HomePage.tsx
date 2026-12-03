@@ -4,17 +4,11 @@ import { recipeApi } from "../../api/endpoints";
 import { RECIPE_PRESETS, type RecipePresetName } from "../../api/types";
 import { ArrowRightIcon, CalendarIcon, ChartIcon, UsersIcon } from "../../components/icons";
 import { RecipeCard, RecipeCardSkeleton } from "../../components/recipe/RecipeCard";
+import { GOAL_LABELS } from "../../components/recipe/goals";
 import { ButtonLink, ClayButton } from "../../components/ui/Button";
 import { EmptyState, ErrorState } from "../../components/ui/Feedback";
 import { useToast } from "../../components/ui/Toast";
 import { useAsync } from "../../hooks/useAsync";
-
-export const GOAL_LABELS: Record<RecipePresetName, string> = {
-  "high-protein": "High protein",
-  "low-calorie": "Low calorie",
-  "high-carb": "High carb",
-  "low-fat": "Low fat",
-};
 
 export default function HomePage() {
   const notify = useToast();
