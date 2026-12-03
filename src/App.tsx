@@ -6,6 +6,7 @@ import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import HomePage from "./pages/home/HomePage";
 import RecipesPage from "./pages/recipes/RecipesPage";
+import RecipeFormPage from "./pages/recipe-form/RecipeFormPage";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
 
@@ -31,8 +32,8 @@ export default function App() {
           {/* Members and admins: the API grants recipes:write and mealplans:* only to these roles */}
           <Route element={<RequireRole roles={PLANNER_ROLES} />}>
             <Route path="planner" element={<PlaceholderPage title="Weekly planner" />} />
-            <Route path="recipes/new" element={<PlaceholderPage title="New recipe" />} />
-            <Route path="recipes/:id/edit" element={<PlaceholderPage title="Edit recipe" />} />
+            <Route path="recipes/new" element={<RecipeFormPage />} />
+            <Route path="recipes/:id/edit" element={<RecipeFormPage />} />
           </Route>
         </Route>
 

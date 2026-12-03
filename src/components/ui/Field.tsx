@@ -55,7 +55,7 @@ export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HT
 export function UnitInput({ unit, className = "", ...props }: InputHTMLAttributes<HTMLInputElement> & { unit: string }) {
   return (
     <div className="relative">
-      <input type="number" className={controlClass(!!props["aria-invalid"], `pr-12 tabular-nums ${className}`)} {...props} />
+      <input type="number" className={controlClass(!!props["aria-invalid"], `pr-12 tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ${className}`)} {...props} />
       <span className="pointer-events-none absolute inset-y-0 right-gutter-md flex items-center font-mono text-mono-sm text-on-surface-variant">
         {unit}
       </span>
