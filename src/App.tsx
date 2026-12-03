@@ -4,6 +4,7 @@ import { GuestOnly, RequireAuth, RequireRole } from "./auth/guards";
 import { PLANNER_ROLES } from "./auth/AuthContext";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import HomePage from "./pages/home/HomePage";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
 
@@ -12,7 +13,7 @@ export default function App() {
     <Routes>
       <Route element={<AppLayout />}>
         {/* Public */}
-        <Route index element={<PlaceholderPage title="Eat well all week." />} />
+        <Route index element={<HomePage />} />
         <Route path="recipes" element={<PlaceholderPage title="Recipes" />} />
         <Route path="community" element={<PlaceholderPage title="Community" />} />
 
