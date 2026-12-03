@@ -2,13 +2,13 @@ import { Route, Routes } from "react-router-dom";
 import AppLayout from "./components/layout/AppLayout";
 import { GuestOnly, RequireAuth, RequireRole } from "./auth/guards";
 import { PLANNER_ROLES } from "./auth/AuthContext";
-import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import HomePage from "./pages/home/HomePage";
 import RecipesPage from "./pages/recipes/RecipesPage";
 import RecipeFormPage from "./pages/recipe-form/RecipeFormPage";
 import PlannerPage from "./pages/planner/PlannerPage";
 import CommunityPage from "./pages/community/CommunityPage";
+import ProfilePage from "./pages/profile/ProfilePage";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
 
@@ -29,7 +29,7 @@ export default function App() {
 
         {/* Any signed-in user */}
         <Route element={<RequireAuth />}>
-          <Route path="profile" element={<PlaceholderPage title="Profile" />} />
+          <Route path="profile" element={<ProfilePage />} />
 
           {/* Members and admins: the API grants recipes:write and mealplans:* only to these roles */}
           <Route element={<RequireRole roles={PLANNER_ROLES} />}>
