@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+/* Design tokens from nutriprep_design_system.md (Stitch export). */
+@theme {
+  --color-primary: #0a0a0a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #171717;
+  --color-on-primary-container: #ffffff;
+  --color-secondary: #595959;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #f2f2f2;
+  --color-on-secondary-container: #171717;
+  --color-background: #ffffff;
+  --color-on-background: #0a0a0a;
+  --color-surface: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fafafa;
+  --color-surface-container: #f5f5f5;
+  --color-surface-container-high: #efefef;
+  --color-surface-container-highest: #e5e5e5;
+  --color-on-surface: #0a0a0a;
+  --color-on-surface-variant: #595959;
+  --color-outline: #737373;
+  --color-outline-variant: #e5e5e5;
+  --color-inverse-surface: #0a0a0a;
+  --color-inverse-on-surface: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-success: #15803d;
+  --color-on-success: #ffffff;
+  --color-macro-protein: #16a34a;
+  --color-macro-carbs: #d97706;
+  --color-macro-fat: #2563eb;
+
+  --radius-sm: 8px;
+  --radius-default: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Instrument Serif", serif;
+  --font-headline: "Instrument Serif", serif;
+  --font-title: "Inter Tight", sans-serif;
+  --font-body: "Inter Tight", sans-serif;
+  --font-label: "Inter Tight", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --text-display-lg: 64px;
+  --text-display-lg--line-height: 68px;
+  --text-display-lg--letter-spacing: -1.5px;
+  --text-display-lg--font-weight: 400;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 36px;
+  --text-display-lg-mobile--letter-spacing: -0.75px;
+  --text-display-lg-mobile--font-weight: 400;
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.8px;
+  --text-headline-lg--font-weight: 400;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.5px;
+  --text-headline-lg-mobile--font-weight: 400;
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--letter-spacing: -0.4px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 24px;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: -0.15px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: -0.1px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Motion: use with duration-[120ms] etc. */
+  --ease-state-change: ease-out;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  --shadow-raised: 0 8px 24px rgba(10, 10, 10, 0.06);
+  --shadow-toast: 0 8px 24px rgba(10, 10, 10, 0.18);
+
+  --animate-enter: fade-slide-up 360ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-fade-in: fade-in 240ms ease-out both;
+  --animate-scale-in: scale-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-sheet-up: sheet-up 240ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-drawer-in: drawer-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+  --animate-toast-in: sheet-up 240ms cubic-bezier(0.2, 0, 0, 1) both;
+
+  @keyframes fade-slide-up {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+  }
+  @keyframes sheet-up {
+    from { opacity: 0; transform: translateY(24px); }
+  }
+  @keyframes drawer-in {
+    from { transform: translateX(-100%); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-surface font-body text-on-surface antialiased;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature 3D clay button: 4px depth edge that sinks when pressed or selected. */
+@utility clay-btn {
+  box-shadow: 0 5px 0 #d4d4d4, 0 8px 16px rgba(10, 10, 10, 0.05);
+  transition:
+    transform 180ms var(--ease-bounce),
+    box-shadow 180ms ease-out;
+  &:hover {
+    transform: translateY(-1px);
+  }
+  &:active,
+  &[aria-pressed="true"],
+  &[aria-checked="true"] {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #0a0a0a;
+    border-color: #0a0a0a;
+    border-width: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
