@@ -8,6 +8,7 @@ import HomePage from "./pages/home/HomePage";
 import RecipesPage from "./pages/recipes/RecipesPage";
 import RecipeFormPage from "./pages/recipe-form/RecipeFormPage";
 import PlannerPage from "./pages/planner/PlannerPage";
+import CommunityPage from "./pages/community/CommunityPage";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
 
@@ -18,7 +19,7 @@ export default function App() {
         {/* Public */}
         <Route index element={<HomePage />} />
         <Route path="recipes" element={<RecipesPage />} />
-        <Route path="community" element={<PlaceholderPage title="Community" />} />
+        <Route path="community" element={<CommunityPage />} />
 
         {/* Signed-out visitors only */}
         <Route element={<GuestOnly />}>
