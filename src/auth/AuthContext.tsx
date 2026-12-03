@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import { loginWithPassword, logoutSession, SESSION_EXPIRED_EVENT, tokenStore } from "../api/client";
 import { authApi } from "../api/endpoints";
 import type { Role, User } from "../api/types";
@@ -9,6 +10,8 @@ interface AuthState {
   loading: boolean;
   /** True after the session ended on its own (refresh token expired or revoked). */
   sessionExpired: boolean;
+  /** True right after the user chose to sign out, so guards send them home instead of to sign in. */
+  signedOut: boolean;
   login: (email: string, password: string) => Promise<User>;
   logout: () => Promise<void>;
   setUser: (user: User) => void;
@@ -20,6 +23,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUserState] = useState<User | null>(null);
   const [loading, setLoading] = useState(() => tokenStore.get() !== null);
   const [sessionExpired, setSessionExpired] = useState(false);
+  const [signedOut, setSignedOut] = useState(false);
+  const { pathname } = useLocation();
+
+  // Every sign-out ends on the home page; once there, protected pages should ask for sign-in again.
+  useEffect(() => {
+    if (signedOut && pathname === "/") setSignedOut(false);
+  }, [signedOut, pathname]);
 
   // Restore the session from stored tokens.
   useEffect(() => {
@@ -60,6 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const me = await authApi.me();
     setUserState(me);
     setSessionExpired(false);
+    setSignedOut(false);
     return me;
   }, []);
 
@@ -67,13 +78,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await logoutSession();
     setUserState(null);
     setSessionExpired(false);
+    setSignedOut(true);
   }, []);
 
   const setUser = useCallback((next: User) => setUserState(next), []);
 
   const value = useMemo(
-    () => ({ user, loading, sessionExpired, login, logout, setUser }),
-    [user, loading, sessionExpired, login, logout, setUser],
+    () => ({ user, loading, sessionExpired, signedOut, login, logout, setUser }),
+    [user, loading, sessionExpired, signedOut, login, logout, setUser],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

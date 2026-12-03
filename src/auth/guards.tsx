@@ -14,10 +14,12 @@ export interface RedirectState {
 
 /** Signed-out visitors go to /login, then come back to the page they asked for. */
 export function RequireAuth({ children }: { children?: ReactNode }) {
-  const { user, loading, sessionExpired } = useAuth();
+  const { user, loading, sessionExpired, signedOut } = useAuth();
   const location = useLocation();
 
   if (loading) return <Spinner label="Checking your session…" />;
+  // Signing out (or deleting the account) on a protected page goes home, not to the sign-in form.
+  if (!user && signedOut) return <Navigate to="/" replace />;
   if (!user) {
     const state: RedirectState = { from: location.pathname + location.search, expired: sessionExpired };
     return <Navigate to="/login" replace state={state} />;
