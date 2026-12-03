@@ -4,6 +4,8 @@ import { GuestOnly, RequireAuth, RequireRole } from "./auth/guards";
 import { PLANNER_ROLES } from "./auth/AuthContext";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import LoginPage from "./pages/auth/LoginPage";
+import RegisterPage from "./pages/auth/RegisterPage";
 
 export default function App() {
   return (
@@ -16,8 +18,8 @@ export default function App() {
 
         {/* Signed-out visitors only */}
         <Route element={<GuestOnly />}>
-          <Route path="login" element={<PlaceholderPage title="Sign in" />} />
-          <Route path="register" element={<PlaceholderPage title="Create account" />} />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
         </Route>
 
         {/* Any signed-in user */}
