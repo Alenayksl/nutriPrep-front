@@ -176,3 +176,24 @@ export const EyeOffIcon = (p: IconProps) => (
     <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20" />
   </LineIcon>
 );
+export const FilterIcon = (p: IconProps) => (
+  <LineIcon {...p}>
+    <path d="M4 6h16M7 12h10M10 18h4" />
+  </LineIcon>
+);
+export const EditIcon = (p: IconProps) => (
+  <LineIcon {...p}>
+    <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+  </LineIcon>
+);
+export const TrashIcon = (p: IconProps) => (
+  <LineIcon {...p}>
+    <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+  </LineIcon>
+);
+export const LockIcon = (p: IconProps) => (
+  <LineIcon {...p}>
+    <rect x="4" y="11" width="16" height="10" rx="2" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+  </LineIcon>
+);

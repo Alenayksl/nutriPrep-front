@@ -5,6 +5,7 @@ import { PLANNER_ROLES } from "./auth/AuthContext";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import HomePage from "./pages/home/HomePage";
+import RecipesPage from "./pages/recipes/RecipesPage";
 import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
 
@@ -14,7 +15,7 @@ export default function App() {
       <Route element={<AppLayout />}>
         {/* Public */}
         <Route index element={<HomePage />} />
-        <Route path="recipes" element={<PlaceholderPage title="Recipes" />} />
+        <Route path="recipes" element={<RecipesPage />} />
         <Route path="community" element={<PlaceholderPage title="Community" />} />
 
         {/* Signed-out visitors only */}
